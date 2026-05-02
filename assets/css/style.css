@@ -1,0 +1,195 @@
+/**
+ * Bloom & Grace - Custom Styles
+ */
+
+/* =========================================================================
+   VARIABLES
+   ========================================================================= */
+:root {
+    --cream:      #FDF6EC;
+    --rose-gold:  #C9956C;
+    --deep-green: #2D4A3E;
+    --blush:      #F2C4C4;
+    --charcoal:   #2C2C2C;
+    --white:      #FFFFFF;
+    
+    /* Font Families */
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'Jost', sans-serif;
+}
+
+/* =========================================================================
+   RESET & BASE STYLES
+   ========================================================================= */
+body {
+    font-family: var(--font-body);
+    background-color: var(--cream);
+    color: var(--charcoal);
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: var(--font-heading);
+    color: var(--deep-green);
+}
+
+.section-heading {
+    font-family: var(--font-heading);
+    color: var(--deep-green);
+    letter-spacing: 0.05em;
+    font-weight: 600;
+}
+
+/* =========================================================================
+   COMPONENTS
+   ========================================================================= */
+
+/* Navbar Scroll State */
+#navbar {
+    background-color: transparent;
+    transition: background-color 0.3s ease, backdrop-filter 0.3s ease, box-shadow 0.3s ease;
+}
+
+#navbar.scrolled {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+#navbar a {
+    transition: color 0.2s ease;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--rose-gold);
+    color: var(--white);
+    border-radius: 9999px;
+    padding: 0.5rem 1.5rem;
+    display: inline-block;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    border: 1px solid var(--rose-gold);
+}
+
+.btn-primary:hover {
+    background-color: #b3825a; /* Darkened rose-gold ~10% */
+    border-color: #b3825a;
+}
+
+.btn-ghost {
+    background-color: transparent;
+    color: var(--rose-gold);
+    border: 1px solid var(--rose-gold);
+    border-radius: 9999px;
+    padding: 0.5rem 1.5rem;
+    display: inline-block;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.btn-ghost:hover {
+    background-color: var(--rose-gold);
+    color: var(--white);
+}
+
+/* Forms */
+.input-minimal {
+    width: 100%;
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid #ccc;
+    padding: 0.5rem 0;
+    transition: border-color 0.3s ease;
+}
+
+.input-minimal:focus {
+    outline: none;
+    border-bottom-color: var(--deep-green);
+}
+
+.form-label {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--charcoal);
+    margin-bottom: 0.25rem;
+}
+
+/* Product Cards */
+.product-card {
+    background-color: var(--white);
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.product-image {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    width: 100%;    
+}
+
+/* =========================================================================
+   ANIMATIONS & UTILITIES
+   ========================================================================= */
+
+/* Marquee / Strip Animation */
+.marquee-container {
+    overflow: hidden;
+    white-space: nowrap;
+    background-color: var(--deep-green);
+    color: var(--cream);
+    padding: 0.75rem 0;
+}
+
+.marquee-content {
+    display: inline-block;
+    padding-left: 100%;
+    animation: marquee 20s linear infinite;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+@keyframes marquee {
+    0%   { transform: translate(0, 0); }
+    100% { transform: translate(-100%, 0); }
+}
+
+/* Toast Slide Animation */
+.toast {
+    animation: slideUp 0.3s ease forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.toast.fade-out {
+    animation: fadeOut 0.5s ease forwards;
+}
+
+@keyframes slideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+/* Custom Checkbox styles for sidebar */
+.custom-checkbox {
+    accent-color: var(--deep-green);
+    width: 1rem;
+    height: 1rem;
+}
